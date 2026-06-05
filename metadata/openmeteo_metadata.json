@@ -1,0 +1,84 @@
+{
+  "source_name": "openmeteo",
+  "version": "1.0",
+  "description": "Hourly weather data for Delhi from Open-Meteo API",
+
+  "api_endpoint": "https://api.open-meteo.com/v1/forecast",
+  "api_params": {
+    "latitude": 28.6139,
+    "longitude": 77.2090,
+    "hourly": "temperature_2m,precipitation,windspeed_10m,relativehumidity_2m,visibility",
+    "timezone": "Asia/Kolkata",
+    "forecast_days": 1
+  },
+
+  "watermark_field": "observation_time",
+  "watermark_type": "iso_timestamp",
+  "primary_key": "observation_time",
+
+  "fields": [
+    {
+      "source_path": "hourly.time",
+      "target_field": "observation_time",
+      "data_type": "string",
+      "nullable": false
+    },
+    {
+      "source_path": "hourly.temperature_2m",
+      "target_field": "temperature_c",
+      "data_type": "float",
+      "nullable": true
+    },
+    {
+      "source_path": "hourly.precipitation",
+      "target_field": "precipitation_mm",
+      "data_type": "float",
+      "nullable": true
+    },
+    {
+      "source_path": "hourly.windspeed_10m",
+      "target_field": "windspeed_kmh",
+      "data_type": "float",
+      "nullable": true
+    },
+    {
+      "source_path": "hourly.relativehumidity_2m",
+      "target_field": "humidity_pct",
+      "data_type": "integer",
+      "nullable": true
+    },
+    {
+      "source_path": "hourly.visibility",
+      "target_field": "visibility_m",
+      "data_type": "float",
+      "nullable": true
+    }
+  ],
+
+  "transformations": [
+    {
+      "type": "add_field",
+      "target_field": "load_timestamp",
+      "value": "CURRENT_UTC"
+    },
+    {
+      "type": "add_field",
+      "target_field": "source_name",
+      "value": "openmeteo"
+    },
+    {
+      "type": "add_field",
+      "target_field": "location_name",
+      "value": "Delhi"
+    }
+  ],
+
+  "output_format": "json",
+
+  "schema_evolution": {
+    "allow_new_columns": true,
+    "on_column_removed": "write_null",
+    "on_type_mismatch": "write_as_string",
+    "rewrite_history": false
+  }
+}
