@@ -1,0 +1,54 @@
+{
+  "source_name": "openmeteo",
+  "version": "v2",
+  "created_at": "2026-05-29T09:29:53.570279+00:00",
+  "previous_version": "v1",
+  "evolution_reason": "new_columns_detected",
+  "fields": {
+    "humidity_pct": {
+      "data_type": "integer",
+      "nullable": false,
+      "added_in": "v1"
+    },
+    "load_timestamp": {
+      "data_type": "string",
+      "nullable": false,
+      "added_in": "v1"
+    },
+    "location_name": {
+      "data_type": "string",
+      "nullable": false,
+      "added_in": "v1"
+    },
+    "observation_time": {
+      "data_type": "string",
+      "nullable": false,
+      "added_in": "v1"
+    },
+    "precipitation_mm": {
+      "data_type": "float",
+      "nullable": false,
+      "added_in": "v1"
+    },
+    "source_name": {
+      "data_type": "string",
+      "nullable": false,
+      "added_in": "v1"
+    },
+    "temperature_c": {
+      "data_type": "float",
+      "nullable": false,
+      "added_in": "v1"
+    },
+    "visibility_m": {
+      "data_type": "float",
+      "nullable": false,
+      "added_in": "v2"
+    },
+    "windspeed_kmh": {
+      "data_type": "float",
+      "nullable": false,
+      "added_in": "v1"
+    }
+  }
+}
